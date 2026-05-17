@@ -109,28 +109,4 @@ def handle_response(response, filename):
 ### UML Sequence Diagram
 The diagram below illustrates how a client application (or the local test batch script) programmatically interacts with this microservice over a local or network port:
 
-```text
-+-------------------+                      +-----------------------+
-|    Client App     |                      | PDF Extractor Service |
-| (Keyword Analyzer)|                      |      (Port 5001)      |
-+---------+---------+                      +-----------+-----------+
-          |                                            |
-          |  1. POST /extract                          |
-          |     (multipart/form-data with binary PDF)  |
-          +------------------------------------------->|
-          |                                            | --+ 2. Validate file format
-          |                                            |   | (Ensure it has a valid
-          |                                            | <-- .pdf header)
-          |                                            |
-          |                                            | --+ 3. Process layout &
-          |                                            |   | parse binary stream
-          |                                            | <-- into text string
-          |                                            |
-          |  4. HTTP 200 OK                            |
-          |     (JSON: {"status": "success", "text"})  |
-          |<-------------------------------------------+
-          |                                            |
-          |  OR: HTTP 400/500 Error                    |
-          |     (JSON: {"status": "error", "error"})   |
-          |<-------------------------------------------+
-          |                                            |
+![UML Diagram](diagram.png)
