@@ -65,6 +65,7 @@ def login():
         if user:
             if bcrypt.check_password_hash(user.password, form.password.data):
                 login_user(user)
+                print("login Successfull")
                 return redirect(url_for('dashboard'))
     
     return render_template('login.html', form = form)
@@ -78,6 +79,7 @@ def dashboard():
 @login_required
 def logout():
     logout_user()
+    print("logout Successfull")
     return redirect(url_for('login'))
 
 
@@ -90,6 +92,7 @@ def register():
         new_user = User(username = form.username.data, password=hased_password)
         db.session.add(new_user)
         db.session.commit()
+        print("register Successfull")
         return redirect(url_for('login'))
 
 
