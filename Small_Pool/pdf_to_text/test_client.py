@@ -38,7 +38,7 @@ else:
                 print(f"--- Extraction Successful ({filename}) ---\n")
                 text_content = response.json().get('text', 'No text returned.')
                 # Print just the first 200 characters so your terminal doesn't get completely flooded
-                print(text_content[:500])
+                print(text_content)
                 print("\n\n This is only the first 500 characters \n\n")
             else:
                 print(f"Server Error ({response.status_code}) on file {filename}: {response.text}")
